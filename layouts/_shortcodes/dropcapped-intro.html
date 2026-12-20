@@ -1,0 +1,32 @@
+{{- /*
+  Dropcapped intro: you choose the exact intro text. Nothing is guessed.
+
+  Usage:
+    {{< dropcapped-intro intro="The exact sentence you want in small caps." >}}
+    The rest of the opening paragraph goes here.
+    {{< /dropcapped-intro >}}
+
+  - intro= is required and must be plain text (no Markdown, no heading).
+  - The first letter of intro= becomes the drop cap; the rest of intro=
+    is set in small caps, however long or short you made it.
+  - The text between the tags is whatever follows the intro in the same
+    paragraph. It may be empty, and Markdown works there.
+*/ -}}
+{{- if not .IsNamedParams -}}
+  {{- errorf "dropcapped-intro: intro must be named, e.g. {{< dropcapped-intro intro=\"Your exact intro sentence.\" >}} (in %s)" .Position -}}
+{{- end -}}
+{{- with .Get "words" -}}
+  {{- errorf "dropcapped-intro: words= no longer exists; put the exact intro text in intro= instead (in %s)" $.Position -}}
+{{- end -}}
+{{- $intro := trim (.Get "intro" | default "") " \t\r\n" -}}
+{{- if not $intro -}}
+  {{- errorf "dropcapped-intro: intro= is required; feed in the exact sentence you want as the intro (in %s)" .Position -}}
+{{- end -}}
+{{- if findRE `^#{1,6}\s` $intro -}}
+  {{- errorf "dropcapped-intro: intro= starts with a Markdown heading; headings cannot be dropcapped intros (in %s)" .Position -}}
+{{- end -}}
+{{- $inner := trim .Inner " \t\r\n" -}}
+{{- if findRE `^#{1,6}\s` $inner -}}
+  {{- errorf "dropcapped-intro: the text after the intro starts with a Markdown heading; close the shortcode before the heading (in %s)" .Position -}}
+{{- end -}}
+{{- partial "dropcapped-intro.html" (dict "page" .Page "intro" $intro "inner" $inner) -}}

@@ -1,0 +1,40 @@
+{{- /*
+  A captioned figure, centred in the column.
+
+  Usage:
+    {{< img src="/picture.png" alt="What the picture shows" >}}
+    {{< img src="/picture.png" alt="..." caption="**Figure one.** Markdown works here." >}}
+    {{< img src="/picture.png" alt="..." caption="A quiet caption." caption-style="smallcaps" >}}
+    {{< img src="/wide.png" alt="..." class="img-wide" >}}
+
+  src and alt are required: the build fails loudly without them
+  rather than shipping a broken or inaccessible image. Use
+  alt="" only for a purely decorative image.
+
+  Optional: caption (Markdown, including nested shortcodes),
+  caption-style="smallcaps", link, mouse (title text), and
+  class. class="img-wide" stretches the figure to the full
+  column; without it the figure is only as wide as the image.
+  Inside layout/columns the figure stays inside its column.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- if not $src -}}
+  {{- errorf "img shortcode: src is required (%s)" .Position -}}
+{{- end -}}
+{{- if not (isset .Params "alt") -}}
+  {{- errorf "img shortcode: alt is required, use alt=\"\" only if decorative (%s)" .Position -}}
+{{- end -}}
+{{- $captionStyle := .Get "caption-style" -}}
+{{- if and $captionStyle (ne $captionStyle "smallcaps") -}}
+  {{- errorf "img shortcode: caption-style must be \"smallcaps\" (%s)" .Position -}}
+{{- end -}}
+<figure class="img-figure{{ with .Get "class" }} {{ . }}{{ end }}">
+  {{- with .Get "link" }}<a href="{{ . }}">{{ end }}
+  <img src="{{ $src }}" alt="{{ .Get "alt" }}"
+       {{- with .Get "mouse" }} title="{{ . }}"{{ end }}
+       loading="lazy" decoding="async">
+  {{- if .Get "link" }}</a>{{ end }}
+  {{- with .Get "caption" }}
+  <figcaption{{ if eq $captionStyle "smallcaps" }} class="small-caps"{{ end }}>{{ . | $.Page.RenderString }}</figcaption>
+  {{- end }}
+</figure>

@@ -1,0 +1,8 @@
+{{/* Section pages, i.e. /posts/ -- the plain archive list.
+     This layout exists because /posts/ was already in the
+     sitemap but had no page behind it (a 404 for crawlers),
+     and Hugo warned about it on every build. The sidebar section is headless, so it never renders
+     through here. */}}
+{{ define "main" }}
+{{ partial "archive-list.html" (dict "page" . "excerpt" false) }}
+{{ end }}

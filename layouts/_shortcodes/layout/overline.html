@@ -1,0 +1,12 @@
+{{- /*
+  A block with a small overline label above it.
+
+  Usage:
+    {{< layout/overline label="Section" >}}body{{< /layout/overline >}}
+*/ -}}
+<div class="overline-block">
+    {{ with .Get "label" }}
+    <div class="overline-label">{{ . }}</div>
+    {{ end }}
+    {{ .Inner | .Page.RenderString }}
+</div>

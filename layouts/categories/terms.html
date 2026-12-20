@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article>
+    <h1 class="post-title">Categories</h1>
+    <p>The lanes: every post is exactly one of these, and the lane sets its kicker and title size. Tags are the freeform topics across all of them.</p>
+    {{ with .Site.Taxonomies.categories }}
+    <ul class="tag-index">
+    {{ range .ByCount }}
+    <li>
+        <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+        <span class="tag-count">({{ .Count }} {{ if eq .Count 1 }}post{{ else }}posts{{ end }})</span>
+    </li>
+    {{ end }}
+    </ul>
+    {{ else }}
+    <p>No categories yet. Add <code>categories = ["notes"]</code> to a post and it will show up here and in the homepage fold.</p>
+    {{ end }}
+</article>
+{{ end }}

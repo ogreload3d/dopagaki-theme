@@ -1,0 +1,183 @@
+/* CHROME -- categories/tags rows, nav, masthead, pagination. */
+.categories {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin: .5rem 0;
+
+  /* Category buttons: equal cells that wrap to fit the sidebar
+     (two across at sidebar/phone width, more on a wide fold).
+     Flex rather than grid on purpose: a lone button on the last
+     row stretches full-width instead of sitting there as an
+     orphan, whatever the category count. */
+  ul.navigationlist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin: 0;
+    padding: 0 1rem;
+    box-sizing: border-box;
+
+    li {
+      display: flex;
+      flex: 1 1 9rem;
+      margin: 0;
+    }
+
+    li a {
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.25rem;
+      box-sizing: border-box;
+      margin: 0;
+      padding: .7rem .5rem;
+      font-family: var(--font-display);
+      text-align: center;
+    }
+
+    li a:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Tags row: smaller and quieter than the category buttons above it.
+   Categories are structure, tags are serendipity. */
+.tag-row {
+  margin-top: .6rem;
+  padding: 0 1rem;
+  font-size: .85rem;
+  text-align: center;
+
+  .tag-row-label {
+    display: block;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .75;
+  }
+
+  ul {
+    margin: .2rem 0 0;
+    padding: 0;
+  }
+
+  li {
+    display: inline-block;
+    margin: .15rem .3rem;
+    list-style: none;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
+}
+
+.tag-count {
+  opacity: .65;
+  font-size: .85em;
+}
+
+.tag-index {
+  line-height: 1.9;
+}
+
+/* Post footer: where to go next, after the article ends. */
+.post-footer {
+  margin-top: 2em;
+  padding-top: .75em;
+  border-top: 4px double var(--color-border);
+  font-size: .95rem;
+}
+
+.post-footer-tags {
+  margin-left: .8em;
+}
+
+ul.navigationlist {
+  li {
+    display: inline-block;
+    margin: 0 .2rem;
+    list-style: none;
+  }
+
+  li a {
+    display: inline-flex;
+    font-size: 1rem;
+    margin: .2rem;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    padding: 1em;
+    border: 2px solid var(--color-border);
+    border-radius: .3em;
+    box-shadow: var(--color-accent) 5px 5px;
+    text-decoration: none;
+    user-select: none;
+  }
+
+  li a:hover {
+    background-color: var(--color-bg);
+    color: var(--color-hover);
+    border-color: var(--color-accent);
+  }
+
+}
+
+h1 {
+  color: var(--color-header);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  color: var(--color-header);
+}
+
+header {
+  background-size: 100%;
+  background-position: center;
+  min-height: 80px;
+  margin: 0 0;
+  align-content: center;
+
+  h1 {
+    background-color: var(--color-surface);
+    color: var(--color-header);
+    margin: 0 auto;
+    font-size: 2em;
+    max-width: 48rem;
+    padding: 6px 12px;
+    border-color: var(--color-accent);
+    border-radius: 1em;
+    filter: none;
+    text-align: center;
+
+    a {
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--color-header);
+    }
+
+    a:visited {
+      color: inherit;
+    }
+  }
+}
+
+ul.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0;
+  margin: 1em 0;
+  gap: .25em;
+}
+

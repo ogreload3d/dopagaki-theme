@@ -1,0 +1,39 @@
+/* FONTS -- Newsreader is a variable font (wght 200-800, opsz
+   6-72, per its fvar table); declare the real range or bold
+   text gets fake-synthesised. Instrument Serif is static:
+   one weight, 400, in regular and italic files. Italic faces
+   are declared for both so <em> is real italic, not slanted
+   roman. font-display swap: text shows in a fallback serif
+   immediately instead of staying invisible while fonts load. */
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/Newsreader/Newsreader-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/Newsreader/Newsreader-Italic-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "InstrumentSerif";
+  src: url("/fonts/Instrument_Serif/InstrumentSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "InstrumentSerif";
+  src: url("/fonts/Instrument_Serif/InstrumentSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+

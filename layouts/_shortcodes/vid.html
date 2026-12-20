@@ -1,0 +1,34 @@
+{{- /*
+  Responsive video embed.
+
+  Usage:
+    {{< vid "https://www.youtube-nocookie.com/embed/VIDEO_ID" >}}
+    {{< vid src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="What the video is" >}}
+
+  The wrapper in style/media-tables.html (.video-embed) holds a 16:9 box at
+  the full width of the column, so the player fills it on a
+  phone instead of sitting at the iframe's tiny default size.
+  YouTube embeds are rewritten to the no-cookie domain, and the
+  player loads lazily. It still loads a third-party player.
+*/ -}}
+{{- $src := "" -}}
+{{- $title := "Embedded video" -}}
+{{- if .IsNamedParams -}}
+  {{- $src = .Get "src" -}}
+  {{- with .Get "title" }}{{ $title = . }}{{ end -}}
+{{- else -}}
+  {{- $src = .Get 0 -}}
+  {{- with .Get 1 }}{{ $title = . }}{{ end -}}
+{{- end -}}
+{{- if not $src -}}
+  {{- errorf "vid shortcode: a video embed URL is required (%s)" .Position -}}
+{{- end -}}
+{{- $src = replace $src "://www.youtube.com/embed/" "://www.youtube-nocookie.com/embed/" -}}
+{{- $src = replace $src "://youtube.com/embed/" "://www.youtube-nocookie.com/embed/" -}}
+<div class="video-embed">
+  <iframe src="{{ $src }}"
+          title="{{ $title }}"
+          loading="lazy"
+          sandbox="allow-same-origin allow-scripts allow-popups"
+          allowfullscreen></iframe>
+</div>

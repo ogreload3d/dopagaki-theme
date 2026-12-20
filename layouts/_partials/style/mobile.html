@@ -1,0 +1,105 @@
+/* MOBILE: single column, sidebar stacks above the posts. */
+@media only screen and (max-width: 800px) {
+  #content {
+    flex-wrap: wrap;
+  }
+
+  #sidebar {
+    /* Same 1em side margins as main, so sidebar and posts
+       form one aligned column instead of sidebar flush to
+       the screen edge. Desktop layout is untouched. */
+    flex: 0 0 calc(100% - 2em);
+    margin: 0 1em 1em;
+    /* Inner text lines up with article text (main 1em +
+       article 1em = sidebar margin 1em + this padding). */
+    padding: 0 1em;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 0;
+    border-radius: .3em;
+
+    ul {
+      line-height: 2em;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1em;
+    }
+
+    >#avatar {
+      display: none;
+      width: 75%;
+    }
+
+    >#bio {
+      display: none;
+      width: 75%;
+    }
+
+    >.small-box {
+      display: none;
+    }
+
+    >.small-box li {
+      margin: .3em 1em;
+    }
+
+    /* Contact links stack full-width on phones. The generic
+       #sidebar ul rule above makes lists flex rows, so say
+       block again here. */
+    >.contact-links {
+      /* Sidebar already carries the side margins. */
+      flex: 1 0 100%;
+      margin: 0 0 0.5em;
+
+      ul {
+        display: block;
+        line-height: normal;
+      }
+
+      a {
+        padding: 0.8em 0.15em 0.9em;
+      }
+    }
+  }
+
+  header {
+    min-height: 110px;
+  }
+
+  header>h1 {
+    width: fit-content;
+    padding: .3em 1em;
+  }
+
+  nav.links>ul {
+    /* this stuff makes it wrap around on mobile */
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+  }
+
+  #single-post>.table-of-contents.sidebar {
+    display: none;
+  }
+
+  #single-post>article>#post-toc-mobile {
+    display: inline;
+  }
+
+  #prevnext {
+    > ul {
+      flex-wrap: nowrap;
+
+      > li a {
+          display: block;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+    }
+  }
+}
+

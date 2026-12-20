@@ -1,0 +1,156 @@
+{{ define "main" }}
+    {{ if .IsTranslated }}
+    <nav class="languages links">
+        <ul>
+        {{ range .Translations }}
+        <li>
+            <a href="{{ .RelPermalink }}">{{ or (.Language.LanguageName) (.Language.Lang) }}</a>
+        </li>
+        {{ end }}
+        </ul>
+    </nav>
+    {{ end }}
+    <div id="content">
+        <aside id="sidebar">
+            {{/* Profile picture, set in hugo.toml under
+                 [params.avatar]: path (in static/), alt, and the
+                 display width/height in px. Ship the file at
+                 twice the display size so it stays crisp on
+                 retina phones, and keep it under 100 KB.
+                 No [params.avatar]? No portrait is shown. */}}
+            {{ $avatar := .Site.Params.avatar }}
+            {{ $avatarPath := "" }}{{ $avatarAlt := printf "%s portrait" .Site.Title }}
+            {{ $avatarW := 160 }}{{ $avatarH := 160 }}
+            {{ with $avatar }}
+                {{ $avatarPath = .path | default "" }}
+                {{ $avatarAlt = .alt | default $avatarAlt }}
+                {{ $avatarW = .width | default $avatarW }}
+                {{ $avatarH = .height | default $avatarW }}
+            {{ end }}
+            {{ with $avatarPath }}
+            <div id="avatar">
+                <img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="{{ $avatarAlt }}"
+                     width="{{ $avatarW }}" height="{{ $avatarH }}"
+                     style="width: {{ $avatarW }}px">
+            </div>
+            {{ end }}
+
+            {{/* Bio and basic-info are each optional, in any
+                 combination: keep both files, either one, or
+                 neither. Delete a file to disable its box; no
+                 params needed. The wrapper div sits inside the
+                 with, so a missing file leaves no empty box. */}}
+            {{ with .Site.GetPage "/sidebar/bio" }}
+            <div id="bio">
+                {{ .Content | safeHTML }}
+            </div>
+            {{ end }}
+
+            {{ with .Site.GetPage "/sidebar/basic-info" }}
+            <div class="small-box">
+                {{ .Content | safeHTML }}
+            </div>
+            {{ end }}
+
+            {{/* Categories are for browsing deeper once you have bought in,
+                 so on phones they fold away behind one tap and the
+                 first post gets the screen. Desktop keeps them open;
+                 the tiny script below only closes the fold on narrow
+                 screens (no script = categories simply stay visible). */}}
+            <details class="categories" open>
+                <summary>Categories <span>read more</span></summary>
+                <ul class="navigationlist">
+                {{ $categories := .Site.Taxonomies.categories | sort }}
+                {{/* All posts is not a tag: it is the /posts/ section archive,
+                     listing everything by date. Categories after it are the lanes. */}}
+                <li class="page-item"><a href="/posts/">All posts</a></li>
+                {{ range $categories }}<li class="page-item"><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></li>{{ end }}
+                </ul>
+                {{/* Tags are the freeform topics, so they sit under the
+                     lanes as a smaller second row, with counts. No tags
+                     anywhere yet = no row at all. On phones this is
+                     inside the fold, so the first post keeps the screen. */}}
+                {{ with .Site.Taxonomies.tags }}
+                <nav class="tag-row" aria-label="Tags">
+                    <span class="tag-row-label">Tags</span>
+                    <ul>
+                    {{ range .ByCount }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} <span class="tag-count">({{ .Count }})</span></a></li>{{ end }}
+                    </ul>
+                </nav>
+                {{ end }}
+            </details>
+
+            {{/* Contact block: same fold as categories. Content is
+                 king on phones, so GitHub/email hide behind one tap;
+                 desktop keeps the ruled list open. Entries live in
+                 content/sidebar/code-and-contact.md:
+                 its title is the header, links are the entries. */}}
+            {{ with .Site.GetPage "/sidebar/code-and-contact" }}
+            {{ $heading := .Title | default "Code & contact" }}
+            {{ with .Params.links }}
+            <details class="contact-links" open>
+                <summary>{{ $heading }} <span>links</span></summary>
+                <nav aria-label="{{ $heading }}">
+                <h2>{{ $heading }}</h2>
+                <ul>
+                {{ range . }}
+                    <li>
+                        <a href="{{ .link }}"{{ if not (strings.HasPrefix .link "mailto:") }} rel="me noopener"{{ end }}>
+                            <span class="contact-name">{{ .name }}</span>
+                            {{ with .note }}<span class="contact-note">{{ . }}</span>{{ end }}
+                        </a>
+                    </li>
+                {{ end }}
+                </ul>
+                </nav>
+            </details>
+            {{ end }}
+            {{ end }}
+            <script>
+              // Fold categories and contact away on phones; desktop open.
+              // Native details/summary keeps this keyboard/screen-reader
+              // accessible, and no script simply leaves both visible.
+              (() => {
+                const folds = document.querySelectorAll(
+                  "#sidebar .categories, #sidebar .contact-links");
+                const phone = window.matchMedia("(max-width: 800px)");
+                const apply = () => folds.forEach(f => { f.open = !phone.matches; });
+                apply();
+                phone.addEventListener("change", apply);
+              })();
+            </script>
+        </aside>
+        <main>
+        {{ $pages := where .Site.RegularPages "Section" "posts" }}
+        {{ range $index, $page := (.Paginate $pages).Pages }}
+            <article id="post-{{ $index }}">
+                <div class="post-header">
+                {{ $lane := partial "lane.html" . }}
+                <div class="kicker">{{ upper $lane }}</div>
+                <h2 class="post-title {{ $lane }}-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                <span class="timestamp">{{ $page.Date.Format (.Site.Params.dateFormat | default "2 Jan 2006") }}</span>
+                </div>
+                <hr>
+                <p>{{ .Summary | replaceRE "<h1" "<h3" | replaceRE "</h1>" "</h3>" | safeHTML }}</p>
+                {{ with index $page.Params "title-images" }}
+                <div class="photosetx2">
+                    {{ range first 2 . }}
+                    {{/* Bundle file next to the post, else a
+                         static/ path like /images/title-image.png. */}}
+                    {{ $img := $page.Resources.GetMatch . }}
+                    {{ $src := . }}{{ if $img }}{{ $src = $img.RelPermalink }}{{ end }}
+                        <a href="{{ $src }}" target="_blank"><img src="{{ $src }}" alt="{{ $page.Title }}"></a>
+                    {{ end }}
+                </div>
+                {{ end }}
+                {{ partial "project-links.html" $page }}
+                <div class="read-more-btn">
+                    {{ $readMore := .Site.Params.readMoreText | default "Read more" }}
+                    <a href="{{ .RelPermalink }}" aria-label="{{ $readMore }}: {{ .Title }}">{{ $readMore }}</a>
+                </div>
+            </article>
+        {{ end }}
+        {{ partial "pagination.html" (dict "page" . "format" "terse") }}
+        </main>
+    </div>
+{{ end }}

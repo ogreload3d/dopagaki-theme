@@ -1,0 +1,59 @@
+# Colour schemes. Pick one with colorScheme in hugo.toml:
+#   light-yellow, baby-blue, light-gray, light-pink, dark-plum
+#
+# Each scheme is five colours plus the tiled body background:
+#   color-bg       page background, behind the surface
+#   color-surface  the sheet the words sit on
+#   color-text     body text and headings
+#   color-accent   borders, button shadows, kickers, list markers
+#   color-link     links, and button text on hover
+# Timestamps and other secondary text are derived in
+# layouts/_partials/style/base.html by mixing text toward
+# surface, so they follow whichever scheme is picked.
+# Every scheme keeps body text above 11:1 contrast on the
+# surface and links above 4.5:1, except light-pink links at
+# 4.48:1 (the original house scheme, kept as-is).
+
+- name: "light-yellow"
+  body-bg-image: "/arches.png"
+  color-bg: "#F0D47A"
+  color-surface: "#FFF9E6"
+  color-accent: "#8A5A00"
+  color-link: "#7C4A03"
+  color-text: "#3A2E12"
+
+- name: "baby-blue"
+  body-bg-image: "/arches.png"
+  color-bg: "#AEDCF0"
+  color-surface: "#F2FAFF"
+  color-accent: "#2E6E8E"
+  color-link: "#0F5E8C"
+  color-text: "#17384A"
+
+- name: "light-gray"
+  body-bg-image: "/arches.png"
+  color-bg: "#D6D6D3"
+  color-surface: "#F7F7F5"
+  color-accent: "#595959"
+  color-link: "#3E4C59"
+  color-text: "#262626"
+
+# The current house scheme.
+- name: "light-pink"
+  body-bg-image: "/arches.png"
+  color-bg: "#EADCE0"
+  color-surface: "#F5EFE5"
+  color-accent: "#75666F"
+  color-link: "#985B78"
+  color-text: "#352B32"
+
+# Dark plum: lavender borders/shadows, pink links.
+# Uses the light-line arches tile; the normal tile is
+# black lines and would vanish on a dark background.
+- name: "dark-plum"
+  body-bg-image: "/arches-light.png"
+  color-bg: "#17141F"
+  color-surface: "#241F31"
+  color-accent: "#B79CED"
+  color-link: "#F0A6C8"
+  color-text: "#EDE6F2"

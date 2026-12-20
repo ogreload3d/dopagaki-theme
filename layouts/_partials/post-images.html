@@ -1,0 +1,11 @@
+{{- /* Title/ending images declared in front matter. Alt text is
+       the post title; use the img shortcode in the body when an
+       image needs a real caption or alt. Caller passes a dict:
+       page, images (the front-matter list), limit. */ -}}
+{{ with .images }}
+<div>
+    {{ range first $.limit . }}
+    <a href="{{ . }}" target="_blank"><img src="{{ . }}" alt="{{ $.page.Title }}"></a>
+    {{ end }}
+</div>
+{{ end }}

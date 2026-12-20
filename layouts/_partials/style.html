@@ -1,0 +1,22 @@
+{{- /* All CSS is inlined in one <style> block: no build step,
+       no external request. The rules live in style/*.html
+       partials, one concern per file, included below in
+       cascade order -- later files deliberately override
+       earlier ones (hierarchy and components especially).
+       To restyle one thing, edit its file; to understand the
+       whole, read them in this order:
+         fonts, base, chrome, content, mobile,
+         typography, media-tables, hierarchy, components.
+       safeCSS: without it Go templates blank CSS coming
+       from a partial (ZgotmplZ). These are our own files. */ -}}
+<style>
+{{ partial "style/fonts.html" . | safeCSS }}
+{{ partial "style/base.html" . | safeCSS }}
+{{ partial "style/chrome.html" . | safeCSS }}
+{{ partial "style/content.html" . | safeCSS }}
+{{ partial "style/mobile.html" . | safeCSS }}
+{{ partial "style/typography.html" . | safeCSS }}
+{{ partial "style/media-tables.html" . | safeCSS }}
+{{ partial "style/hierarchy.html" . | safeCSS }}
+{{ partial "style/components.html" . | safeCSS }}
+</style>

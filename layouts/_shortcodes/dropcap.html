@@ -1,0 +1,8 @@
+{{- /*
+  One manually chosen floated drop-cap letter, inline with the text after it.
+
+  Usage:
+    {{< dropcap "W" >}}ell, here we are.
+  For a whole dropcapped opening sentence, use dropcapped-intro instead.
+*/ -}}
+<span class="dropcap">{{ .Get 0 }}</span>

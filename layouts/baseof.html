@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language }}">
+<head>
+    {{/* Description for scrapers: post description if set, else summary.
+         Strip the visually-hidden dropcap duplicate so meta text
+         does not repeat the opening words. */}}
+    {{ $desc := .Description | default .Site.Params.description }}
+    {{ if .IsPage }}{{ $desc = .Description | default (.Summary | replaceRE `(?s)<span class="?visually-hidden"?>.*?</span>` "" | plainify | truncate 155) }}{{ end }}
+    <title>
+        {{- if .IsHome -}}
+            {{ if gt .Paginator.PageNumber 1 }}Page {{ .Paginator.PageNumber }} | {{ end }}
+            {{- .Site.Params.homeTitle | default .Site.Title }}
+        {{- else -}}
+            {{ .Title }} | {{ .Site.Title }}
+        {{- end -}}
+    </title>
+    <link rel="canonical" href="{{ .Permalink }}">
+
+    <link rel="icon" type="image/png" href="{{ .Site.Params.favicon | default "flower.png" | absURL }}">
+    <link rel="apple-touch-icon" href="{{ .Site.Params.favicon | default "flower.png" | absURL }}">
+
+    {{ $desc = strings.TrimSpace $desc }}
+    <meta name="description" content="{{ $desc }}">
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+    <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Params.homeTitle | default .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+    <meta property="og:description" content="{{ $desc }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    {{/* og:image: per-page images, else first title-image, else favicon. */}}
+    {{ $ogImage := "" }}
+    {{ with .Params.images }}{{ $ogImage = index . 0 }}{{ end }}
+    {{ if not $ogImage }}{{ with index .Params "title-images" }}{{ $ogImage = index . 0 }}{{ end }}{{ end }}
+    {{ if $ogImage }}
+    {{ with .Resources.GetMatch $ogImage }}{{ $ogImage = .Permalink }}{{ else }}{{ $ogImage = $ogImage | absURL }}{{ end }}
+    {{ else }}{{ $ogImage = .Site.Params.favicon | default "flower.png" | absURL }}{{ end }}
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    {{ $keywords := union (.Params.categories | default slice) (.Params.tags | default slice) }}
+    {{ with $keywords }}
+    <meta name="keywords" content="{{ delimit . ", " }}">
+    {{ end }}
+
+    {{ partial "style.html" . }}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="index, follow">
+    <meta charset="utf-8">
+</head>
+<body>
+    <header>
+        {{ if .IsHome }}<h1 id="top-header">{{ else }}<div id="top-header" class="site-title">{{ end }}
+            <a href="{{ absLangURL "/" }}">{{ .Site.Title }}</a>
+        {{ if .IsHome }}</h1>{{ else }}</div>{{ end }}
+    </header>
+    {{ block "main" . }}{{ end }}
+</body>
+</html>

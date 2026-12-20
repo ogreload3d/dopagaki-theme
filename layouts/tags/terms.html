@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article>
+    <h1 class="post-title">Tags</h1>
+    <p>Freeform topics, across all categories. Categories are the lanes; tags are whatever a post happens to be about.</p>
+    {{ with .Site.Taxonomies.tags }}
+    <ul class="tag-index">
+    {{ range .ByCount }}
+    <li>
+        <a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}</a>
+        <span class="tag-count">({{ .Count }} {{ if eq .Count 1 }}post{{ else }}posts{{ end }})</span>
+    </li>
+    {{ end }}
+    </ul>
+    {{ else }}
+    <p>No tags yet. Add <code>tags = ["whatever"]</code> to a post and it will show up here, in the homepage fold, and in that post's footer.</p>
+    {{ end }}
+</article>
+{{ end }}

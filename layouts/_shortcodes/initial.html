@@ -1,0 +1,8 @@
+{{- /*
+  A boxed decorative initial letter, inline with the text after it.
+
+  Usage:
+    {{< initial "D" >}}ecorative initials start a section like this.
+  For a whole dropcapped opening sentence, use dropcapped-intro instead.
+*/ -}}
+<span class="initials">{{ .Get 0 }}</span>

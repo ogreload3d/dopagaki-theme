@@ -1,0 +1,7 @@
+{{- /* The lane of a post, from its one category: essays -> essay,
+       projects -> project, anything else -> note. Drives the kicker
+       text and the title size (essays/projects shout, notes murmur).
+       Usage: {{ $lane := partial "lane.html" . }} */ -}}
+{{- $lane := "note" -}}
+{{- if in .Params.categories "projects" }}{{ $lane = "project" }}{{ else if in .Params.categories "essays" }}{{ $lane = "essay" }}{{ end -}}
+{{- return $lane -}}

@@ -1,0 +1,161 @@
+/* MEDIA SHORTCODES — img and vid.
+   A figure is only as wide as its image (capped at the column)
+   and centred with auto margins; .img-wide opts into the full
+   column. Captions sit under the image, centred and a step
+   quieter than body text. Inside layout/columns the figure
+   simply fills its column, so columns of pictures line up.
+   The video wrapper holds the 16:9 shape and the iframe fills
+   it, which is what makes the embed responsive. */
+.img-figure {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  text-align: center;
+}
+
+.img-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.img-figure.img-wide {
+  width: 100%;
+}
+
+.img-figure.img-wide img {
+  width: 100%;
+}
+
+.img-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9em;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.layout-column .img-figure {
+  margin-block: 0.5rem;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.5rem 0;
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* TABLES — editorial, not data jail: no box, no vertical bars.
+   A strong rule above the header, a hairline under each row, a
+   strong rule at the foot (the booktabs/newspaper way), plus a
+   whisper of zebra so the eye can track across a wide row.
+   Markdown tables arrive wrapped in .table-scroll (see
+   layouts/_markup/render-table.html) so a wide table scrolls
+   sideways on a phone instead of squeezing its columns. */
+.table-scroll {
+  margin: 1.2rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+article table {
+  /* As wide as its content wants, centred in the column of
+     text. Stretching a small table to full width just dumps
+     all the spare space into the first column and strands the
+     rest at the far edge. Wider than the screen = the wrapper
+     scrolls, the columns keep their shape. */
+  width: max-content;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  line-height: 1.45;
+  /* Numbers line up digit over digit in a column. */
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+article caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 0.4em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-size: 0.85em;
+  color: color-mix(in srgb, var(--color-text) 75%, transparent);
+}
+
+/* Headers: small caps, left-aligned like the text under them.
+   (Browsers centre <th> by default, which is what made headers
+   drift away from their columns. A column the author right- or
+   centre-aligned in Markdown, ---: or :---:, keeps that
+   alignment: Goldmark writes it inline and inline wins.) */
+article thead th {
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-size: 0.88em;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  padding: 0.45em 1.1em 0.45em 0;
+  border-top: 2px solid color-mix(in srgb, var(--color-accent) 75%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+article tbody td {
+  vertical-align: top;
+  /* A long prose cell wraps instead of forcing the whole
+     table (and the sideways scroll) ever wider. */
+  max-width: 36ch;
+  overflow-wrap: break-word;
+  padding: 0.55em 1.1em 0.55em 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+/* Last cell in a row needs no gutter after it. */
+article thead th:last-child,
+article tbody td:last-child {
+  padding-right: 0;
+}
+
+/* Zebra, barely: just enough to follow a row across. */
+article tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+}
+
+/* The foot rule closes the table. */
+article tbody tr:last-child td {
+  border-bottom: 2px solid color-mix(in srgb, var(--color-accent) 75%, transparent);
+}
+
+/* Phones: slightly smaller and tighter, same shape. */
+@media only screen and (max-width: 800px) {
+  article table {
+    font-size: 0.9em;
+  }
+
+  article thead th,
+  article tbody td {
+    padding-right: 0.85em;
+  }
+
+  article thead th:last-child,
+  article tbody td:last-child {
+    padding-right: 0;
+  }
+}
+

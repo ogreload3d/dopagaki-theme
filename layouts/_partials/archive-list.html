@@ -1,0 +1,23 @@
+{{- /* Plain archive list shared by /posts/, category pages and
+       tag pages: title + date per post, newest first as Hugo
+       hands them over. Callers pass a dict:
+         page    the list page itself
+         excerpt true to show a plain-text teaser (taxonomy pages)
+         projectLinks true to render each post's [[projects]]
+                 Play/GitHub links under it (category pages, so
+                 /categories/projects/ is playable at a glance;
+                 posts without projects front matter show nothing)
+         back    optional {url, label} link under the list */ -}}
+<article>
+    <h1 class="post-title">{{ .page.Title }}</h1>
+    <ul>
+        {{ range .page.Pages }}
+        <li class="tag-item">
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }} ({{ .Date.Format (.Site.Params.dateFormat | default "2 Jan 2006") }})</a></h2>
+            {{ if $.excerpt }}<p> &gt; {{ .Plain | safeHTML | truncate 250 }}</p>{{ end }}
+            {{ if $.projectLinks }}{{ partial "project-links.html" . }}{{ end }}
+        </li>
+        {{ end }}
+    </ul>
+    {{ with .back }}<p><a href="{{ relLangURL .url }}">{{ .label }}</a></p>{{ end }}
+</article>

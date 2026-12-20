@@ -1,0 +1,43 @@
+baseURL = "https://example.com/"
+locale = "en-us"
+title = "Example Blog"
+theme = "dopagaki-theme"
+themesDir = "../.."
+
+enableRobotsTXT = true
+summaryLength = 1
+
+ignoreLogs = ["warning-goldmark-raw-html"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  # Colour scheme from data/themes.yaml: light-yellow,
+  # baby-blue, light-gray, light-pink, dark-plum.
+  colorScheme = "light-pink"
+  author = "Example Author"
+  description = "An example blog running dopagaki-theme."
+  homeTitle = "Example Blog — essays, projects and notes"
+  dateFormat = "2 Jan 2006"
+  readMoreText = "Read more"
+  # Browser-tab icon: a square file in static/, 512x512
+  # recommended (it is scaled down everywhere it shows).
+  favicon = "images/avatar.png"
+
+  # Profile picture in the sidebar. path is in static/;
+  # width/height are the display size in px, so ship the
+  # file at twice that (this example: 640x640 file shown
+  # at 320x320) and keep it under 100 KB.
+  [params.avatar]
+    path = "images/avatar.png"
+    alt = "Example Author portrait"
+    width = 320
+    height = 320
+
+[pagination]
+  pagerSize = 5
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"

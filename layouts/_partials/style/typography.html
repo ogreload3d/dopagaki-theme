@@ -1,0 +1,193 @@
+/* TYPOGRAPHY -- quotes, code, shortcode type, columns. */
+/* BLOCKQUOTES — Slack-style: a quiet bar down the left, muted text.
+   A plain Markdown quote ( > like this ) should read as "someone said
+   this", not as a heading or a code block. */
+blockquote {
+  margin: 1.2rem 0;
+  padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 4px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+
+  /* Trim the paragraph margins inside so the bar hugs the words. */
+  p:first-child { margin-top: 0; }
+  p:last-child { margin-bottom: 0; }
+}
+
+/* Pull quotes are display typography, not chat quotes: no bar, no muting.
+   (The pullquote shortcode wraps its text in a blockquote, so undo the
+   rules above inside it; .pullquote itself carries the styling.) */
+.pullquote blockquote {
+  margin: 0;
+  padding: 0;
+  border-left: none;
+  color: inherit;
+}
+
+/* INLINE CODE — Slack-style pill: monospace, tinted background, thin
+   border, so `code` inside a sentence is obvious at a glance.
+   :not(pre) means "only when it is not inside a code block". */
+code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.12em 0.38em;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+  /* Long tokens (paths, URLs) may break rather than push the page wide. */
+  overflow-wrap: anywhere;
+}
+
+/* CODE BLOCKS — a bordered box the code scrolls inside, Slack-style.
+   Hugo/Chroma supplies the dark background and syntax colours inline;
+   these rules supply the box, spacing and scrolling behaviour. */
+.highlight {
+  margin: 1.2rem 0;
+  max-width: 100%;
+}
+
+pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.55;
+
+  code {
+    font-family: inherit;
+    /* Keep the code exactly as written; long lines scroll sideways
+       inside the box instead of wrapping mid-token or widening the
+       page on a phone. */
+    white-space: pre;
+    word-break: normal;
+  }
+}
+
+/* A plain ``` block with no language gets no .highlight wrapper,
+   so it needs the outer spacing itself. */
+pre:not(.highlight pre) {
+  margin: 1.2rem 0;
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
+  color: var(--color-text);
+}
+
+/* SMALL CAPS */
+.small-caps {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+}
+
+/* CENTERED TEXT */
+.centered {
+  text-align: center;
+  margin: 2rem auto;
+}
+
+/* DROP CAPS */
+.dropcap {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 4em;
+  line-height: 0.8;
+  padding-right: 0.18em;
+  padding-top: 0.08em;
+}
+
+/* DROPCAPPED INTRO SHORTCODE */
+.dropcapped-intro {
+  display: block;
+  margin: 0.7em 0;
+  text-wrap: pretty;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* OVERLINES */
+.overline-block {
+  margin: 2rem 0;
+}
+
+.overline-label {
+  border-top: 1px solid currentColor;
+  padding-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  font-size: 0.85em;
+}
+
+/* PULL QUOTES */
+.pullquote {
+  margin: 2.5rem 1rem;
+  padding: 1rem 1.5rem;
+  border-left: 3px solid currentColor;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-style: italic;
+}
+
+/* ORNAMENTS */
+.ornament {
+  text-align: center;
+  margin: 2rem 0;
+  font-size: 1.5rem;
+}
+
+/* DECORATIVE INITIALS */
+.initials {
+  display: inline-block;
+  border: 1px solid currentColor;
+  padding: 0.15em 0.4em;
+  font-family: var(--font-body), serif;
+  font-size: 1.8em;
+  line-height: 1;
+}
+
+/* layout COLUMNS */
+
+.layout-columns {
+  display: grid;
+  grid-template-columns:
+    repeat(var(--column-count, 2), minmax(0, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+  align-items: start;
+}
+
+.layout-columns>* {
+  min-width: 0;
+}
+
+/* one explicit column: title stays with its body */
+.layout-column> :first-child {
+  margin-top: 0;
+}
+
+.layout-column> :last-child {
+  margin-bottom: 0;
+}
+
+/* phones: columns stack in reading order, title above its body.
+   Must come after the base .layout-columns rule above, or the
+   base rule wins and phones get squeezed multi-columns. */
+@media only screen and (max-width: 800px) {
+  .layout-columns {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+

@@ -1,0 +1,49 @@
+{{ define "main" }}
+<div id="single-post">
+    {{- if (index .Params "table-of-contents") }}
+    <aside class="table-of-contents sidebar">
+        {{ partial "toc.html" . }}
+    </aside>
+    {{ end }}
+
+    <nav id="prevnext">
+        {{ $pages := .CurrentSection.Pages.ByWeight }}
+        <ul class="navigationlist">
+            <li class="prev">
+            {{ with $pages.Prev . }}
+            <a href="{{ .RelPermalink }}">Previous: {{ .LinkTitle }}</a>
+            {{ end }}
+            </li>
+            <li class="next">
+            {{ with $pages.Next . }}
+            <a href="{{ .RelPermalink }}">Next: {{ .LinkTitle }}</a>
+            {{ end }}
+            </li>
+        </ul>
+    </nav>
+
+    <article>
+        {{ $lane := partial "lane.html" . }}
+        <div class="kicker">{{ upper $lane }}</div>
+        <h1 class="post-title {{ $lane }}-title">{{ .Title }}</h1>
+        {{/* Category is the lane (essays/projects/notes); tags are
+             freeform topics and only shown when the post has any. */}}
+        {{ with .GetTerms "categories" }}category: {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+        <div class="post-header">
+        <span class="timestamp">{{ .Date.Format (.Site.Params.dateFormat | default "2 Jan 2006") }}</span>
+        </div>
+
+        <p>{{ .Summary }}</p>
+        {{ partial "post-images.html" (dict "page" . "images" (index .Params "title-images") "limit" 2) }}
+        {{ partial "project-links.html" . }}
+        <div class="auto-numbering" id="full-content">{{ .ContentWithoutSummary | safeHTML }}</div>
+        {{ partial "post-images.html" (dict "page" . "images" (index .Params "ending-images") "limit" 3) }}
+        {{/* Footer is where a reader who finished decides where to go
+             next: back to the lane, or sideways through a tag. */}}
+        <footer class="post-footer">
+            {{ with .GetTerms "categories" }}More in {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+            {{ with .GetTerms "tags" }}<span class="post-footer-tags">Tagged {{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}</span>{{ end }}
+        </footer>
+    </article>
+</div>
+{{ end }}

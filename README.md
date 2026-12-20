@@ -1,0 +1,184 @@
+# dopagaki-theme
+
+
+![dopagaki-theme screenshot](https://raw.githubusercontent.com/ogreload3d/dopagaki-theme/main/images/screenshot.png)
+An old-style, typography-first Hugo theme for a personal blog:
+one column, big editorial titles for the heavy pieces, quiet
+ones for the fluff, and a layout that works on a phone first.
+
+**This is a fork.** It started as
+[neopost](https://github.com/salatine/neopost) by salatine and
+was heavily modified for [dopagaki.party](https://dopagaki.party/).
+Like the original, it is licensed under GPL-3.0 (see `LICENSE`).
+Not endorsed by the neopost author; bugs in the new parts are mine.
+
+## Screenshots
+
+Five colour schemes, desktop and mobile (`colorScheme` in
+`hugo.toml`): `light-yellow`, `baby-blue`, `light-gray`,
+`light-pink` (default), `dark-plum`.
+
+![All five colour schemes, desktop and mobile](https://raw.githubusercontent.com/ogreload3d/dopagaki-theme/main/images/readme-colors.jpg)
+
+Views: the typography specimen (every shortcode with its
+copyable code), the projects category with its PLAY button,
+the specimen in dark-plum, and mobile with the category /
+code-and-contact folds closed so content comes first.
+
+![Specimen, projects category and mobile views](https://raw.githubusercontent.com/ogreload3d/dopagaki-theme/main/images/readme-views.jpg)
+
+## What changed from neopost
+
+- Typographic hierarchy: posts carry one category lane
+  (`essays` / `projects` / `notes`); essay and project titles
+  render large, notes stay quiet. Kickers say which is which.
+- Mobile: categories fold behind one tap, first post above the fold,
+  tables and code scroll inside their own boxes.
+- Editorial shortcodes: `dropcapped-intro`, `dropcap`,
+  `smallcaps`, `initial`, `ornament`, `editorial/pullquote`,
+  `layout/center`, `layout/columns` + `layout/column`,
+  `layout/overline`, `img` (captioned figure), `vid`
+  (responsive 16:9 embed). See the specimen page in exampleSite.
+- Booktabs-style tables, Slack-style blockquotes and code,
+  real list markers.
+- SEO basics: canonical URLs, Open Graph, robots.txt,
+  sitemap, unique page titles, one h1 per post.
+- `/posts/` is the all-posts archive; no `all_posts` tag needed.
+  Old `/tags/essays|projects|notes/` URLs redirect to
+  `/categories/...`.
+- Tags are freeform topics: a counted second row under the
+  category buttons in the homepage fold, post footers, and a
+  counted  index. No tags yet = no row.
+- A "Code & contact" sidebar block fed from
+  `content/sidebar/code-and-contact.md` (its `title` is
+  the header; name + note per link).
+
+## Install
+
+```sh
+hugo new site my-site
+cd my-site
+git clone https://github.com/ogreload3d/dopagaki-theme themes/dopagaki-theme
+cp -r themes/dopagaki-theme/exampleSite/. .
+hugo serve
+```
+
+## Configuration
+
+Everything lives under `[params]` in `hugo.toml`. All of it is
+optional; the defaults are the sensible ones.
+
+```toml
+[params]
+  colorScheme = "light-pink"  # light-yellow, baby-blue, light-gray,
+                              # light-pink or dark-plum; schemes live
+                              # in data/themes.yaml, add your own there
+  author = "Your Name"        # used by the archetypes
+  description = "One line about the site, for search engines."
+  homeTitle = "My Blog — essays and notes"  # homepage <title>/og:title
+  favicon = "images/avatar.png"  # square, in static/, 512x512 recommended;
+                              # also the og:image fallback (per-post
+                              # images = [...] wins)
+
+  # Profile picture in the sidebar. path is in static/;
+  # width/height are display px, ship the file at twice
+  # that size, under 100 KB. The exampleSite ships a
+  # 640x640 avatar shown at 320x320, plus an 800x450
+  # title-image.png for posts (see hello-project.md).
+  [params.avatar]
+    path = "images/avatar.png"
+    alt = "Your Name portrait"
+    width = 320
+    height = 320
+
+  # How post dates are shown, everywhere. This is a Go
+  # reference-date layout: write the date "2 Jan 2006" the way
+  # you want every date to look.
+  #   dateFormat = "2006-01-02"        -> 2026-12-20
+  #   dateFormat = "January 2, 2006"   -> December 20, 2026
+  #   dateFormat = "2 Jan 2006 15:04"  -> 20 Dec 2026 11:51
+  dateFormat = "2 Jan 2006"
+
+  # Button under each post summary on the homepage.
+  # There is no "read less": summaries never expand inline.
+  readMoreText = "Read more"
+
+```
+
+Your site config also wants:
+
+```toml
+enableRobotsTXT = true
+summaryLength = 1
+
+[pagination]
+  pagerSize = 5   # homepage posts per page (Hugo native)
+
+[markup.goldmark.renderer]
+  unsafe = true   # shortcodes emit raw HTML
+
+[taxonomies]
+  category = "categories"  # the lanes: essays/projects/notes
+  tag = "tags"             # freeform topics
+```
+
+## Content
+
+- `content/posts/` — posts. Exactly one category each
+  (`essays`, `projects` or `notes` — the lane); `tags`
+  are freeform topics, as many as you like or none.
+- `content/sidebar/code-and-contact.md` — the Code &
+  contact header (`title`) and links (`name`, `link`,
+  `note`). Delete the file to hide the block. The
+  portrait itself is
+  `[params.avatar]` in `hugo.toml` (see Configuration).
+- `content/sidebar/_index.md` — Hugo plumbing only
+  (`headless: true`, no public `/sidebar/` page); the
+  editable files are the named ones beside it.
+- `content/sidebar/bio.md`, `content/sidebar/basic-info.md` —
+  the little sidebar boxes. Each is optional, in any
+  combination: keep both, either one, or neither. Delete
+  `basic-info.md` (or `bio.md`) to disable that box; no
+  params or config needed, and no empty box is left behind.
+- `content/specimen.md` — every typography feature on one
+  page. Keep it as a reference or delete it; your call.
+
+### Creating posts
+
+Timestamp first, so posts sort in the file manager; the timestamp is stripped back off for the title. Plain post, one file:
+
+```sh
+hugo new content -k post posts/$(date +%Y%m%d_%H%M%S)-my-title.md
+```
+
+Post with its own images, a page bundle (folder with `index.md`, images dropped next to it, listed in `title-images`):
+
+```sh
+hugo new content -k imaged-post posts/$(date +%Y%m%d_%H%M%S)-my-title
+```
+
+Both start as drafts (`draft = true`, flip when ready) with one lane category, freeform tags, and scraper fields (`description`, `images`).
+
+## License
+
+GPL-3.0, same as neopost. Fonts in `static/fonts/` keep their
+own OFL licenses, included next to them. The  background tile is an original generated seigaiha-style pattern for this theme.
+
+
+## Project posts
+
+Declare the thing you made in front matter; the theme renders
+a big PLAY button on the homepage and the post page:
+
+```toml
+[[projects]]
+name = "My Game"
+slug = "my-game"   # plays /projects/my-game/
+github = "https://github.com/you/my-game"  # optional
+download = "/files/my-game.zip"            # optional
+```
+
+The game file lives at `static/projects/my-game/index.html`;
+if it is missing the build fails loudly instead of shipping a
+dead button. No slug? Use `play = "/somewhere.html"` instead.
+Repeat the `[[projects]]` block for two games in one post.

@@ -1,0 +1,10 @@
+{{- /*
+  A centred decorative ornament between sections.
+
+  Usage:
+    {{< ornament "❧" >}}
+  The glyph is optional and defaults to ⁂.
+*/ -}}
+<div class="ornament" aria-hidden="true">
+    {{ .Get 0 | default "⁂" }}
+</div>

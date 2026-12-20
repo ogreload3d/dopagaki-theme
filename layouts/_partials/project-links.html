@@ -1,0 +1,32 @@
+{{/* Project links, declared in front matter, rendered big.
+     A project post says what it made, once, at the top:
+
+       [[projects]]
+       name = "Santa's Holiday Bowling"   # button label
+       slug = "santas-holiday-bowling"    # plays /projects/<slug>/
+       github = "https://github.com/..."  # optional
+       download = "/files/game.zip"       # optional
+
+     No slug? Give play = "/somewhere.html" (or a full URL)
+     instead. A slug with no static/projects/<slug>/index.html
+     fails the build on purpose: a dead PLAY button is worse
+     than a loud error while you are still writing the post. */}}
+{{ with .Params.projects }}
+<nav class="project-links" aria-label="Play this project">
+  {{ range . }}
+  {{ $play := .play }}
+  {{ with .slug }}
+    {{ if not (fileExists (printf "static/projects/%s/index.html" .)) }}
+      {{ errorf "project slug %q has no static/projects/%s/index.html (post: %s)" . . $.File.Path }}
+    {{ end }}
+    {{ $play = printf "/projects/%s/" . }}
+  {{ end }}
+  {{ if not $play }}{{ errorf "project %q needs slug or play (post: %s)" .name $.File.Path }}{{ end }}
+  <div class="project-link-row">
+    <a class="project-play" href="{{ $play }}">▶ Play{{ with .name }} {{ . }}{{ end }}</a>
+    {{ with .github }}<a class="project-extra" href="{{ . }}" rel="noopener">GitHub</a>{{ end }}
+    {{ with .download }}<a class="project-extra" href="{{ . }}">Download</a>{{ end }}
+  </div>
+  {{ end }}
+</nav>
+{{ end }}

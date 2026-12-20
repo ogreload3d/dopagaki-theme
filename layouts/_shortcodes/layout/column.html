@@ -1,0 +1,6 @@
+{{/* One column inside layout/columns. Wrap each column explicitly:
+     title and body together, so the grid cannot interleave them.
+       {{< layout/column >}} **ONE**  body text {{< /layout/column >}} */}}
+<div class="layout-column">
+    {{ .Inner | .Page.RenderString }}
+</div>

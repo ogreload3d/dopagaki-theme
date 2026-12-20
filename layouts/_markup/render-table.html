@@ -1,0 +1,26 @@
+{{- /* Markdown tables get a scrolling wrapper so a wide table
+       scrolls sideways on a phone instead of squeezing its
+       columns or widening the whole page. The table itself is
+       styled in layouts/_partials/style/media-tables.html. */ -}}
+<div class="table-scroll" tabindex="0">
+  <table>
+    <thead>
+      {{- range .THead }}
+      <tr>
+        {{- range . }}
+        <th{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</th>
+        {{- end }}
+      </tr>
+      {{- end }}
+    </thead>
+    <tbody>
+      {{- range .TBody }}
+      <tr>
+        {{- range . }}
+        <td{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</td>
+        {{- end }}
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

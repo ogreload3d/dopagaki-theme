@@ -1,0 +1,11 @@
+{{- /*
+  A pull quote: display typography, not a chat quote.
+
+  Usage:
+    {{< editorial/pullquote >}}The line worth shouting.{{< /editorial/pullquote >}}
+*/ -}}
+<figure class="pullquote">
+    <blockquote>
+        {{ .Inner | .Page.RenderString }}
+    </blockquote>
+</figure>

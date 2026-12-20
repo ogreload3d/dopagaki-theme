@@ -1,0 +1,17 @@
+{{- /*
+  Renders an explicitly supplied intro with a drop cap + small caps.
+  The caller (the dropcapped-intro shortcode) validates the input;
+  this partial only splits off the first letter.
+
+  Screen readers get the intro once, intact, via .visually-hidden;
+  the decorative drop-cap duplicate is aria-hidden.
+*/ -}}
+{{- $m := findRESubmatch `(?s)^([^\p{L}\p{N}\s]*)(\p{L}|\p{N})(.*)$` .intro -}}
+{{- if not $m -}}
+  {{- errorf "dropcapped-intro: intro= must contain a letter or digit to drop-cap" -}}
+{{- end -}}
+{{- $g := index $m 0 -}}
+{{- $punct := index $g 1 -}}
+{{- $letter := index $g 2 -}}
+{{- $small := trim (index $g 3) " \t\r\n" -}}
+<span class="dropcapped-intro"><span class="visually-hidden">{{ .intro }}</span><span aria-hidden="true"><span class="dropcap">{{ $punct }}{{ $letter }}</span>{{ with $small }}<span class="small-caps">{{ . }}</span>{{ end }}</span>{{ with .inner }} {{ $.page.RenderString (dict "display" "inline") . }}{{ end }}</span>
