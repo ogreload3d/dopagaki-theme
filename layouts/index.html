@@ -131,7 +131,17 @@
                 <span class="timestamp">{{ $page.Date.Format (.Site.Params.dateFormat | default "2 Jan 2006") }}</span>
                 </div>
                 <hr>
-                <p>{{ .Summary | replaceRE "<h1" "<h3" | replaceRE "</h1>" "</h3>" | safeHTML }}</p>
+                {{/* Summary safety net: with summaryLength = 1 a post
+                     opening with a shortcode can defeat Hugo auto-summary
+                     and dump its whole body here. Posts should carry a
+                     more divider after the opening; if one is
+                     missing and the summary came back untruncated and
+                     long, fall back to the description instead. */}}
+                {{ $summary := .Summary }}
+                {{ if and (gt (len $summary) 1200) .Description }}
+                    {{ $summary = .Description }}
+                {{ end }}
+                <p>{{ $summary | replaceRE "<h1" "<h3" | replaceRE "</h1>" "</h3>" | safeHTML }}</p>
                 {{ with index $page.Params "title-images" }}
                 <div class="photosetx2">
                     {{ range first 2 . }}

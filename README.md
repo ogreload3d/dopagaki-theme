@@ -4,13 +4,12 @@
 ![dopagaki-theme screenshot](https://raw.githubusercontent.com/ogreload3d/dopagaki-theme/main/images/screenshot.png)
 An old-style, typography-first Hugo theme for a personal blog:
 one column, big editorial titles for the heavy pieces, quiet
-ones for the fluff, and a layout that works on a phone first.
+ones for the fluff, and a layout that works on a smartphone.
 
-**This is a fork.** It started as
+**This theme is a fork.** It started as
 [neopost](https://github.com/salatine/neopost) by salatine and
 was heavily modified for [dopagaki.party](https://dopagaki.party/).
 Like the original, it is licensed under GPL-3.0 (see `LICENSE`).
-Not endorsed by the neopost author; bugs in the new parts are mine.
 
 ## Screenshots
 
@@ -30,38 +29,98 @@ code-and-contact folds closed so content comes first.
 ## What changed from neopost
 
 - Typographic hierarchy: posts carry one category lane
-  (`essays` / `projects` / `notes`); essay and project titles
-  render large, notes stay quiet. Kickers say which is which.
-- Mobile: categories fold behind one tap, first post above the fold,
-  tables and code scroll inside their own boxes.
-- Editorial shortcodes: `dropcapped-intro`, `dropcap`,
+  (`essays` / `projects` / `notes`); essay and project category titles
+  will be shown large, notes will be shown small.
+  Kickers will tell you which is which.
+- Tags are freeform topics: a counted second row under the
+  category buttons in the homepage fold, post footers, and a
+  counted index. No tags yet = no row.
+- Mobile-friendly. Smartphone view will have a very compact 
+  categories/contacts tab, and your readers will get straight
+  to the content that matters.
+- New editorial shortcodes: `dropcapped-intro`, `dropcap`,
   `smallcaps`, `initial`, `ornament`, `editorial/pullquote`,
   `layout/center`, `layout/columns` + `layout/column`,
   `layout/overline`, `img` (captioned figure), `vid`
-  (responsive 16:9 embed). See the specimen page in exampleSite.
+  (responsive 16:9 embed). See the specimen page in exampleSite
+  - I got really inspired by "Thinking With Type" by Ellen Lupton, 
+  amazing book. I tried my best to follow the guidelines when
+  adding these typographic features.
 - Booktabs-style tables, Slack-style blockquotes and code,
-  real list markers.
-- SEO basics: canonical URLs, Open Graph, robots.txt,
+  real list markers. No data jails! Thanks Ellen!
+- SEO basics right out the box: canonical URLs, Open Graph, robots.txt,
   sitemap, unique page titles, one h1 per post.
-- `/posts/` is the all-posts archive; no `all_posts` tag needed.
-  Old `/tags/essays|projects|notes/` URLs redirect to
-  `/categories/...`.
-- Tags are freeform topics: a counted second row under the
-  category buttons in the homepage fold, post footers, and a
-  counted  index. No tags yet = no row.
-- A "Code & contact" sidebar block fed from
-  `content/sidebar/code-and-contact.md` (its `title` is
-  the header; name + note per link).
+  - This should get your blog on the search engines!
 
 ## Install
+
+Two normal ways to install, pick one:
+
+### Option 1: themes folder (simplest, no Go needed)
+
+The classic Hugo way: clone the theme into `themes/` and name
+it in your config.
 
 ```sh
 hugo new site my-site
 cd my-site
 git clone https://github.com/ogreload3d/dopagaki-theme themes/dopagaki-theme
 cp -r themes/dopagaki-theme/exampleSite/. .
+sed -i '/^themesDir/d' hugo.toml
 hugo serve
 ```
+
+That `sed` line matters. The copied example config contains
+`themesDir = "../.."` so the exampleSite can run from inside
+the theme repo (and on the Hugo themes gallery). In your own
+site that line points Hugo at the folder *beside* your site,
+and the build dies with `module "dopagaki-theme" not found`.
+Delete the line (by hand on Windows; macOS `sed -i '' ...`)
+and Hugo uses the default `themes/` folder, where the clone
+already is. Keep the `theme = "dopagaki-theme"` line.
+
+The `cp` overwrites the starter `hugo.toml`/`content/` from
+`hugo new site` with the example site, so you start from a
+working blog instead of a blank one. Update later with
+`git -C themes/dopagaki-theme pull`.
+
+### Option 2: Hugo Module (needs Go installed)
+
+How dopagaki.party itself runs it in production. The theme is
+fetched from GitHub and pinned in `go.mod`; no `themes/`
+folder at all.
+
+```sh
+hugo new site my-site
+cd my-site
+git clone --depth 1 https://github.com/ogreload3d/dopagaki-theme /tmp/dopagaki-theme
+cp -r /tmp/dopagaki-theme/exampleSite/. .
+sed -i '/^theme =/d; /^themesDir/d' hugo.toml
+```
+
+The clone above is only to steal the example content/config;
+delete `/tmp/dopagaki-theme` afterwards. The `sed` removes
+the themes-folder settings, because a module import replaces
+them. Then add the import to `hugo.toml`:
+
+```toml
+[module]
+  [[module.imports]]
+    path = "github.com/ogreload3d/dopagaki-theme"
+```
+
+and fetch it:
+
+```sh
+hugo mod init github.com/you/my-site   # any module path you like
+hugo mod get github.com/ogreload3d/dopagaki-theme@latest
+hugo serve
+```
+
+Update later by bumping the pin:
+`hugo mod get github.com/ogreload3d/dopagaki-theme@latest`
+(or `@v0.1.1` for a specific version), then commit
+`go.mod`/`go.sum`.
 
 ## Configuration
 
@@ -124,6 +183,10 @@ summaryLength = 1
 
 ## Content
 
+
+- `content/specimen.md` — every typography feature on one
+  page. Keep it as a reference or delete it; your call.
+  - Quick access: `localhost:1313/specimen/`
 - `content/posts/` — posts. Exactly one category each
   (`essays`, `projects` or `notes` — the lane); `tags`
   are freeform topics, as many as you like or none.
@@ -140,34 +203,32 @@ summaryLength = 1
   combination: keep both, either one, or neither. Delete
   `basic-info.md` (or `bio.md`) to disable that box; no
   params or config needed, and no empty box is left behind.
-- `content/specimen.md` — every typography feature on one
-  page. Keep it as a reference or delete it; your call.
 
 ### Creating posts
 
-Timestamp first, so posts sort in the file manager; the timestamp is stripped back off for the title. Plain post, one file:
+The examples below have the files with the timestamp first, so posts sort in the file manager. The timestamp is stripped back off for the title. 
+
+This is especially handy once your blog grows past 10 posts, 
+and you won't need to guess which post was created when!
+
+A post starts off with draft set to true (`draft = true`). 
+If you can't see your post, make sure you have set the `draft = false`!
+
+Plain post, one file:
 
 ```sh
 hugo new content -k post posts/$(date +%Y%m%d_%H%M%S)-my-title.md
 ```
 
-Post with its own images, a page bundle (folder with `index.md`, images dropped next to it, listed in `title-images`):
+Below: create a page bundle (folder with `index.md`, images dropped next to it, listed in `title-images`):
 
 ```sh
 hugo new content -k imaged-post posts/$(date +%Y%m%d_%H%M%S)-my-title
 ```
 
-Both start as drafts (`draft = true`, flip when ready) with one lane category, freeform tags, and scraper fields (`description`, `images`).
-
-## License
-
-GPL-3.0, same as neopost. Fonts in `static/fonts/` keep their
-own OFL licenses, included next to them. The  background tile is an original generated seigaiha-style pattern for this theme.
-
-
 ## Project posts
 
-Declare the thing you made in front matter; the theme renders
+Put your projects front and center! The theme renders
 a big PLAY button on the homepage and the post page:
 
 ```toml
@@ -182,3 +243,8 @@ The game file lives at `static/projects/my-game/index.html`;
 if it is missing the build fails loudly instead of shipping a
 dead button. No slug? Use `play = "/somewhere.html"` instead.
 Repeat the `[[projects]]` block for two games in one post.
+
+## License
+
+GPL-3.0, same as neopost. Fonts in `static/fonts/` keep their
+own OFL licenses, included next to them. The background tile is an original generated seigaiha-style pattern for this theme.
