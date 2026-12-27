@@ -50,6 +50,12 @@ code-and-contact folds closed so content comes first.
   real list markers. No data jails! Thanks Ellen!
 - SEO basics right out the box: canonical URLs, Open Graph, robots.txt,
   sitemap, unique page titles, one h1 per post.
+- RSS that beginners can actually find: feed discovery link in
+  every page head (readers auto-detect it) plus a visible RSS
+  button in the footer with a one-line "paste this into Feedly /
+  Inoreader / NetNewsWire" hint. Opt-in: off unless you set
+  `showRSS = true`. `rssTitle` renames the feed
+  (default: "<site title> RSS feed").
   - This should get your blog on the search engines!
 
 ## Install
@@ -161,6 +167,14 @@ optional; the defaults are the sensible ones.
   # Button under each post summary on the homepage.
   # There is no "read less": summaries never expand inline.
   readMoreText = "Read more"
+
+  # RSS discovery link + footer subscribe button.
+  # showRSS = true   # default: off — set true to show RSS discovery link + footer button
+  # rssTitle = "My Blog RSS feed"  # default: "<site title> RSS feed"
+
+  # Table of contents at the top of posts that enable it
+  # (per-post front matter: table-of-contents = true).
+  # showTOC = true   # default: off — set true to allow table of contents
 
 ```
 

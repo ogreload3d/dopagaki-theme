@@ -1,0 +1,11 @@
+{{/* RSS discovery: feed readers auto-find the feed from any page.
+     Uses the home page RSS output format, so the URL is whatever
+     Hugo generates (usually /index.xml) -- never hardcoded.
+     Opt-in: showRSS = true enables (default: off — unset/false hides). rssTitle (default: "<site title> RSS feed"). */}}
+{{- $show := false }}
+{{- if isset .Site.Params "showrss" }}{{ $show = .Site.Params.showRSS }}{{ end }}
+{{- if $show }}
+{{- with .Site.Home.OutputFormats.Get "RSS" }}
+<link rel="alternate" type="{{ .MediaType.Type }}" title="{{ $.Site.Params.rssTitle | default (printf "%s RSS feed" $.Site.Title) }}" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}

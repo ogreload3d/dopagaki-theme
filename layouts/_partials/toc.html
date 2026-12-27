@@ -145,7 +145,9 @@ Start with these basic CSS rules to style the table of contents:
 {{- if (index .Params "table-of-contents") }}
   {{- with $headings }}
     {{- if ge (len .) $minNumHeadings }}
-  <nav class="toc">
+  <details class="table-of-contents" id="post-toc">
+  <summary>Table of contents</summary>
+  <nav class="toc" aria-label="Table of contents">
   <ul>
     {{- $counter := dict "h2" 0 "h3" 0 "h4" 0 "h5" 0 "h6" 0 }}
     {{- range . }}
@@ -172,5 +174,14 @@ Start with these basic CSS rules to style the table of contents:
   {{- end }}
   </ul>
   </nav>
+  </details>
+  <script>
+  // Desktop readers get the TOC open; phones start collapsed so the
+  // post itself is the first thing on screen. Native <details> keeps
+  // it keyboard/tap accessible either way.
+  if (window.matchMedia("(min-width: 761px)").matches) {
+    document.getElementById("post-toc").open = true;
+  }
+  </script>
   {{- end }}
 {{- end }}

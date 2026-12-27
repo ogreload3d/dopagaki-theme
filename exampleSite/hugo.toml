@@ -2,6 +2,11 @@ baseURL = "https://example.com/"
 locale = "en-us"
 title = "Example Blog"
 theme = "dopagaki-theme"
+# themesDir below is ONLY for running this exampleSite from
+# inside the theme repo (and the themes gallery). If you
+# copied exampleSite into your own site, delete the line:
+# Hugo then finds the theme in your themes/ folder.
+# Module users delete both theme lines; see theme README.
 themesDir = "../.."
 
 enableRobotsTXT = true
@@ -21,6 +26,12 @@ ignoreLogs = ["warning-goldmark-raw-html"]
   homeTitle = "Example Blog — essays, projects and notes"
   dateFormat = "2 Jan 2006"
   readMoreText = "Read more"
+  # RSS discovery link + footer subscribe button.
+  # showRSS = true   # default: off — set true to show RSS discovery link + footer button
+  # rssTitle = "Example Blog RSS feed"  # default: "<site title> RSS feed"
+  # Table of contents at the top of posts that enable it
+  # (per-post front matter: table-of-contents = true).
+  # showTOC = true   # default: off — set true to allow table of contents
   # Browser-tab icon: a square file in static/, 512x512
   # recommended (it is scaled down everywhere it shows).
   favicon = "images/avatar.png"

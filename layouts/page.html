@@ -1,11 +1,5 @@
 {{ define "main" }}
 <div id="single-post">
-    {{- if (index .Params "table-of-contents") }}
-    <aside class="table-of-contents sidebar">
-        {{ partial "toc.html" . }}
-    </aside>
-    {{ end }}
-
     <nav id="prevnext">
         {{ $pages := .CurrentSection.Pages.ByWeight }}
         <ul class="navigationlist">
@@ -33,6 +27,9 @@
         <span class="timestamp">{{ .Date.Format (.Site.Params.dateFormat | default "2 Jan 2006") }}</span>
         </div>
 
+        {{- if and (index .Params "table-of-contents") (and (isset .Site.Params "showtoc") .Site.Params.showTOC) }}
+        {{ partial "toc.html" . }}
+        {{ end }}
         <p>{{ .Summary }}</p>
         {{ partial "post-images.html" (dict "page" . "images" (index .Params "title-images") "limit" 2) }}
         {{ partial "project-links.html" . }}

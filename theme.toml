@@ -4,7 +4,7 @@ licenselink = "https://github.com/ogreload3d/dopagaki-theme/blob/main/LICENSE"
 description = "An old-style, typography-first personal blog theme that works on phones. A heavily modified fork of neopost."
 homepage = "https://github.com/ogreload3d/dopagaki-theme"
 tags = ["blog", "personal", "typography", "neocities", "responsive"]
-features = ["typography shortcodes", "editorial hierarchy", "mobile-first"]
+features = ["typography shortcodes", "editorial hierarchy", "mobile-first", "RSS discovery and subscribe button"]
 min_version = "0.146.0"
 
 [author]

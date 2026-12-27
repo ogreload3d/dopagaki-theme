@@ -1,0 +1,19 @@
+{{/* Visible RSS subscribe button for the site footer.
+     Beginner-friendly on purpose: icon + word + one line telling
+     first-time RSS users what to do with the link.
+     Opt-in: showRSS = true enables (default: off — unset/false hides). rssTitle (default: "<site title> RSS feed"). */}}
+{{- $show := false }}
+{{- if isset .Site.Params "showrss" }}{{ $show = .Site.Params.showRSS }}{{ end }}
+{{- if $show }}
+{{- with .Site.Home.OutputFormats.Get "RSS" }}
+<p class="rss-subscribe">
+  <a class="rss-button" href="{{ .Permalink }}" type="{{ .MediaType.Type }}"
+     title="Subscribe via RSS — paste this link into a feed reader like Feedly, Inoreader or NetNewsWire"
+     aria-label="Subscribe to {{ $.Site.Title }} via RSS feed">
+    <svg class="rss-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9zM6.18 15.64a2.18 2.18 0 1 0 0 4.36 2.18 2.18 0 0 0 0-4.36z"/></svg>
+    <span>RSS</span>
+  </a>
+  <span class="rss-hint">Follow new posts in a feed reader (Feedly, Inoreader, NetNewsWire) — just paste the RSS link in.</span>
+</p>
+{{- end }}
+{{- end }}

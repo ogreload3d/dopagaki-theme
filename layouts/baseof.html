@@ -15,6 +15,7 @@
         {{- end -}}
     </title>
     <link rel="canonical" href="{{ .Permalink }}">
+    {{ partial "rss-head.html" . }}
 
     <link rel="icon" type="image/png" href="{{ .Site.Params.favicon | default "flower.png" | absURL }}">
     <link rel="apple-touch-icon" href="{{ .Site.Params.favicon | default "flower.png" | absURL }}">
@@ -52,5 +53,8 @@
         {{ if .IsHome }}</h1>{{ else }}</div>{{ end }}
     </header>
     {{ block "main" . }}{{ end }}
+    <footer class="site-footer">
+        {{ partial "rss-button.html" . }}
+    </footer>
 </body>
 </html>

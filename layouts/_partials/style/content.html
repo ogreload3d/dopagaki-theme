@@ -285,14 +285,19 @@ article img {
   box-shadow: var(--color-accent) 5px 5px;
 }
 
-.table-of-contents.sidebar {
-  position: sticky;
-  top: 1rem;
-  height: fit-content;
-  width: 10rem;
-  flex-shrink: 0;
-  max-height: calc(100vh - 2rem);
-  overflow-x: auto;
+details.table-of-contents {
+  margin: 1rem 0;
+  padding: .3em .8em;
+}
+details.table-of-contents > summary {
+  cursor: pointer;
+  font-variant: small-caps;
+  letter-spacing: .04em;
+  padding: .3em 0;
+}
+details.table-of-contents > summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .table-of-contents.float {
@@ -354,9 +359,6 @@ article img {
   > article {
     grid-row: 2;
 
-    > #post-toc-mobile {
-      display: none;
-    }
   }
 }
 
