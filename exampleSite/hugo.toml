@@ -20,11 +20,28 @@ ignoreLogs = ["warning-goldmark-raw-html"]
 [params]
   # Colour scheme from data/themes.yaml: light-yellow,
   # baby-blue, light-gray, light-pink, dark-plum.
+  # Default if unset: "light-pink".
   colorScheme = "light-pink"
+  # Your name; the post archetypes stamp it into new posts.
+  # Default if unset: empty.
   author = "Example Author"
+  # One line about the site, for search engines and link
+  # previews. A post's own description wins.
+  # Default if unset: empty.
   description = "An example blog running dopagaki-theme."
+  # Homepage <title> and og:title.
+  # Default if unset: your site title.
   homeTitle = "Example Blog — essays, projects and notes"
+  # How post dates are shown, everywhere. A Go
+  # reference-date layout: write the date "2 Jan 2006"
+  # the way you want every date to look.
+  #   dateFormat = "2006-01-02"        -> 2026-12-20
+  #   dateFormat = "January 2, 2006"   -> December 20, 2006
+  #   dateFormat = "2 Jan 2006 15:04"  -> 20 Dec 2026 11:51
+  # Default if unset: "2 Jan 2006".
   dateFormat = "2 Jan 2006"
+  # Button under each post summary on the homepage.
+  # Default if unset: "Read more".
   readMoreText = "Read more"
   # RSS discovery link + footer subscribe button.
   # showRSS = true   # default: off — set true to show RSS discovery link + footer button
@@ -34,12 +51,15 @@ ignoreLogs = ["warning-goldmark-raw-html"]
   # showTOC = true   # default: off — set true to allow table of contents
   # Browser-tab icon: a square file in static/, 512x512
   # recommended (it is scaled down everywhere it shows).
+  # Default if unset: "flower.png", shipped with the theme.
   favicon = "images/avatar.png"
 
-  # Profile picture in the sidebar. path is in static/;
-  # width/height are the display size in px, so ship the
-  # file at twice that (this example: 640x640 file shown
-  # at 320x320) and keep it under 100 KB.
+  # Profile picture in the sidebar. Unset = no portrait.
+  # path is in static/; width/height are the display size
+  # in px, so ship the file at twice that (this example:
+  # 640x640 file shown at 320x320) and keep it under 100 KB.
+  # Defaults if unset: alt = "<site title> portrait",
+  # width = 160, height = same as width.
   [params.avatar]
     path = "images/avatar.png"
     alt = "Example Author portrait"
